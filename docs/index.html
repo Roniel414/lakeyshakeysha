@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LakeyshaKeysha Media</title>
+<meta name="description" content="LakeyshaKeysha Media LLC: pop culture, news, trending stories and social justice, with a live show twice daily on YouTube. Brand deals and booking.">
+<meta property="og:title" content="LakeyshaKeysha Media">
+<meta property="og:description" content="LakeyshaKeysha Media LLC: pop culture, news, trending stories and social justice, with a live show twice daily on YouTube. Brand deals and booking.">
+<meta property="og:image" content="https://lakeyshakeysha.com/img/podcast-cover.jpg">
+<meta property="og:url" content="https://lakeyshakeysha.com/">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/podcast-cover.jpg">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Layout: a live-broadcast set. Condensed chyron headlines, a topic ticker, lower-third style bars; one committed dark studio look. */
+:root{
+  color-scheme:dark;
+  --ink:#170b1f; --panel:#24122f; --line:#412656; --paper:#f7efe6; --mute:#bfacca; --hot:#ff3f81; --gold:#ffbe3b;
+  --display:"Anton","Impact","Arial Narrow",sans-serif;
+  --body:"DM Sans","Segoe UI",system-ui,sans-serif;
+  --gutter:clamp(16px,4vw,48px);
+}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:var(--gutter)}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1;letter-spacing:.01em;margin:0;text-wrap:balance}
+p{margin:0;max-width:65ch}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:14px}
+.logo{display:block;line-height:0}
+.logo img{height:46px;width:auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+nav a{font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;padding-block:6px;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--hot)}
+nav a.book{background:var(--hot);color:var(--ink);padding:9px 16px;border-bottom:0}
+nav a.book:hover{background:var(--gold)}
+
+/* shared */
+.btn{display:inline-block;font-weight:700;font-size:14px;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;padding:14px 24px;border:2px solid var(--hot);background:var(--hot);color:var(--ink);cursor:pointer;font-family:var(--body)}
+.btn:hover{background:var(--gold);border-color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--paper);border-color:var(--paper)}
+.btn.ghost:hover{background:var(--paper);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.page{padding-block:clamp(40px,7vw,88px)}
+.stack{display:flex;flex-direction:column;gap:22px}
+.pagehead{display:flex;flex-direction:column;gap:14px;margin-bottom:40px}
+.pagehead h1{font-size:clamp(44px,8vw,92px)}
+.lead{font-size:clamp(18px,2.2vw,21px)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,5vw,64px);align-items:end}
+.hero h1{font-size:clamp(58px,11.5vw,150px);line-height:.9}
+.hero h1 em{font-style:normal;color:var(--hot);display:block}
+.live{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);padding:7px 14px;align-self:flex-start}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--hot);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.photo{aspect-ratio:4/5;max-width:100%;background:var(--panel);position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
+.third{position:absolute;left:-14px;bottom:44px;background:var(--gold);color:var(--ink);font-family:var(--display);text-transform:uppercase;font-size:20px;padding:8px 16px;line-height:1.1}
+.third small{display:block;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.14em}
+
+/* ticker */
+.ticker{background:var(--hot);color:var(--ink);overflow:hidden;white-space:nowrap;font-family:var(--display);text-transform:uppercase;font-size:22px;padding-block:10px;margin-block:clamp(36px,6vw,72px)}
+.ticker div{display:inline-block;animation:slide 28s linear infinite}
+.ticker span{margin-inline:22px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* bands */
+.band{background:var(--panel);border-block:1px solid var(--line);padding-block:clamp(36px,6vw,72px)}
+.band h2{font-size:clamp(34px,5.5vw,60px)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:start}
+
+/* channel links */
+.links{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.links a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--line);padding:10px 14px;background:var(--ink)}
+.links a:hover{border-color:var(--hot);color:var(--hot)}
+.links svg,.tile svg{width:20px;height:20px;fill:currentColor;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;list-style:none;margin:0;padding:0}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:36px;height:100%;min-width:0;text-decoration:none;background:var(--panel);border:1px solid var(--line);padding:20px}
+.tile:hover{background:var(--hot);color:var(--ink);border-color:var(--hot)}
+.tile svg{width:34px;height:34px;color:var(--hot)}
+.tile:hover svg{color:var(--ink)}
+.tile h3{font-size:clamp(20px,2.3vw,27px);overflow-wrap:anywhere}
+.tile small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.tile:hover small{color:var(--ink)}
+.tile em{font-style:normal;font-size:14px;display:block;margin-top:8px}
+.sub{font-size:clamp(26px,3.6vw,38px);margin-block:56px 18px}
+.chan{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:28px;margin-block:44px 18px}
+[data-channels] .chan:first-child{margin-top:0}
+.chan h2{display:flex;align-items:center;gap:12px;font-size:clamp(26px,3.6vw,38px);min-width:0;overflow-wrap:anywhere}
+.chan h2 svg{width:34px;height:34px;fill:var(--hot);flex:none}
+.chan p{color:var(--mute);font-size:15px;flex-basis:100%}
+.chan a.btn{padding:10px 18px;font-size:13px}
+.pod{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--panel);border:1px solid var(--line);padding:clamp(16px,3vw,28px)}
+.pod img{width:100%;aspect-ratio:1/1;max-width:100%;object-fit:cover;display:block}
+.pod h3{font-size:clamp(28px,4vw,46px)}
+.sp{fill:none;stroke:var(--ink);stroke-width:1.700;stroke-linecap:round}
+.tile:hover .sp{stroke:var(--hot)}
+.ap{fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round}
+@media (max-width:640px){.pod{grid-template-columns:1fr}}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.vid{display:flex;flex-direction:column;height:100%;text-decoration:none;background:var(--panel);border:1px solid var(--line)}
+.vid:hover{border-color:var(--hot)}
+.thumb{aspect-ratio:16/9;max-width:100%;background:var(--ink);position:relative;display:grid;place-items:center;overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb svg{position:relative;width:54px;height:54px;fill:var(--hot)}
+.vid:hover .thumb svg{fill:var(--gold)}
+.vid div.t{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.vid small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.vid strong{font-size:15px;line-height:1.35}
+
+/* forms */
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);padding:clamp(18px,3vw,32px)}
+.f{display:flex;flex-direction:column;gap:7px;min-width:0}
+.f.full{grid-column:1/-1}
+label{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+input,select,textarea{font:inherit;color:var(--paper);background:var(--ink);border:1px solid var(--line);padding:12px 14px;width:100%;border-radius:0}
+textarea{min-height:140px;resize:vertical}
+.tel{display:flex}
+.tel b{background:var(--line);padding:12px 14px;font-weight:700}
+.note{grid-column:1/-1;border-left:4px solid var(--gold);padding:10px 14px;background:var(--ink);font-size:15px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding-block:36px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer nav a{font-size:12px}
+
+@media (max-width:860px){
+  .hero,.split{grid-template-columns:1fr}
+  .photo{aspect-ratio:1/1;width:100%;max-width:520px}
+  .third{left:0}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  form{grid-template-columns:1fr}
+}
+@media (max-width:420px){.tiles{grid-template-columns:1fr}.tile{gap:18px}}
+@media (prefers-reduced-motion:reduce){.ticker div,.live i{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home"><img src="img/logo-light.png" alt="LakeyshaKeysha Media"></a>
+    <nav aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#media-channels">Media Channels</a>
+      <a href="#brand-deals">Brand Deal Opportunities</a>
+      <a class="book" href="#contact">Contact &amp; Booking</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="p-home" data-page="home">
+  <div class="wrap page" style="padding-bottom:0">
+    <div class="hero">
+      <div class="stack">
+        <span class="live"><i></i>Live twice daily on YouTube</span>
+        <h1>Hi. I'm <em>Lakeysha Keysha.</em></h1>
+        <p class="lead">LakeyshaKeysha Media LLC is your news source for pop culture, news, trending stories, and social justice. We offer a twice daily live show on YouTube where we provide commentary and a breakdown on these topics.</p>
+        <div class="row">
+          <a class="btn" href="https://www.youtube.com/@LakeyshaKeysha" target="_blank" rel="noopener">Watch the show</a>
+          <a class="btn ghost" href="#contact">Contact &amp; Booking</a>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="img/lakeysha-photo.jpg" alt="Lakeysha Keysha, host of LakeyshaKeysha Media">
+        <div class="third">Lakeysha Keysha<small>HOST · COMMENTARY</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div>
+    <span>Pop Culture</span>●<span>News</span>●<span>Trending Stories</span>●<span>Social Justice</span>●<span>Live Twice Daily</span>●<span>Pop Culture</span>●<span>News</span>●<span>Trending Stories</span>●<span>Social Justice</span>●<span>Live Twice Daily</span>●
+  </div></div>
+  <div class="band">
+    <div class="wrap stack">
+      <span class="eyebrow">Find the show everywhere</span>
+      <h2>Official Platform Links</h2>
+      <ul class="links" data-links></ul>
+    </div>
+  </div>
+  <div class="wrap page">
+    <div class="split">
+      <div class="stack">
+        <span class="eyebrow">Brand deals</span>
+        <h2 style="font-size:clamp(34px,5.5vw,60px)">Put your brand in front of our audience.</h2>
+      </div>
+      <div class="stack">
+        <p>We would love to advertise your brand on one of our many channels. Tell us about your company and we will get back to you.</p>
+        <div class="row"><a class="btn" href="#brand-deals">Get your brand seen</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="p-about" data-page="about" hidden>
+  <div class="wrap page">
+    <div class="pagehead"><span class="eyebrow">About</span><h1>Meet the host</h1></div>
+    <div class="split">
+      <div class="photo"><img src="img/lakeysha-photo.jpg" alt="Lakeysha Keysha"></div>
+      <div class="stack">
+        <p class="lead">The host, Lakeysha Keysha, has a diverse background in business and education.</p>
+        <p>She brings that background to LakeyshaKeysha Media LLC, a news source for pop culture, news, trending stories, and social justice. Twice a day she goes live on YouTube with commentary and a breakdown of the stories people are talking about.</p>
+        <div class="row">
+          <a class="btn" href="#media-channels">See the channels</a>
+          <a class="btn ghost" href="#contact">Book Lakeysha</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA CHANNELS -->
+<section id="p-media-channels" data-page="media-channels" hidden>
+  <div class="wrap page">
+    <div class="pagehead"><span class="eyebrow">Watch, follow, subscribe</span><h1>Media Channels</h1></div>
+    <div data-channels></div>
+    <div class="chan"><h2>The Podcast</h2></div>
+    <div class="pod">
+      <img src="img/podcast-cover.jpg" alt="The Lakeyshakeysha Show podcast cover">
+      <div class="stack">
+        <span class="eyebrow">Spotify · Apple Podcasts</span>
+        <h3>The Lakeyshakeysha Show</h3>
+        <p>You saw the headline. You saw the drama. Now let's talk about what REALLY happened. Welcome to Lakeyshakeysha, the podcast where pop culture, news, trending stories, and social justice collide.</p>
+        <div class="row">
+          <a class="btn" href="https://open.spotify.com/show/4R5rwLrRWeG4FqhBmt8iET" target="_blank" rel="noopener">Listen on Spotify</a>
+          <a class="btn ghost" href="https://podcasts.apple.com/us/podcast/the-lakeyshakeysha-show/id6821783531" target="_blank" rel="noopener">Listen on Apple Podcasts</a>
+        </div>
+      </div>
+    </div>
+    <h2 class="sub">Follow on Social</h2>
+    <ul class="tiles" data-tiles="social"></ul>
+  </div>
+</section>
+
+<!-- BRAND DEALS -->
+<section id="p-brand-deals" data-page="brand-deals" hidden>
+  <div class="wrap page">
+    <div class="pagehead"><span class="eyebrow">Advertise with us</span><h1>Brand Deal Opportunities</h1></div>
+    <div class="stack">
+      <h2 style="font-size:clamp(26px,3.6vw,38px)">Official Platform Links</h2>
+      <ul class="links" data-links></ul>
+      <p class="lead" style="margin-top:20px">We would love to advertise your brand on one of our many channels. Please fill out the form below and we will get back to you.</p>
+      <form id="brand-form" data-endpoint="https://formspree.io/f/xvkzwddd" novalidate>
+        <input type="hidden" name="_subject" value="New Brand Deal Inquiry - LakeyshaKeysha Media">
+        <div class="f"><label for="b-name">Name</label><input id="b-name" name="name" required autocomplete="name"></div>
+        <div class="f"><label for="b-company">Company Brand Name</label><input id="b-company" name="company" required autocomplete="organization"></div>
+        <div class="f"><label for="b-email">Email</label><input id="b-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="f"><label for="b-phone">Phone Number</label><input id="b-phone" name="phone" type="tel" required autocomplete="tel"></div>
+        <div class="f"><label for="b-method">Preferred Contact Method</label>
+          <select id="b-method" name="method" required><option value="">Select one</option><option>Phone</option><option>Text</option></select></div>
+        <div class="f"><label for="b-time">Best Time To Contact</label><input id="b-time" name="time" placeholder="Example: weekdays after 2 PM CT"></div>
+        <div class="f full"><button class="btn" type="submit">Submit</button></div>
+        <p class="note" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="p-contact" data-page="contact" hidden>
+  <div class="wrap page">
+    <div class="pagehead"><span class="eyebrow">Get in touch</span><h1>Contact &amp; Booking</h1><p class="lead">Contact and booking inquiries</p></div>
+    <form id="contact-form" data-endpoint="https://formspree.io/f/xwlvraay" novalidate>
+      <input type="hidden" name="_subject" value="New Contact & Booking Inquiry - LakeyshaKeysha Media">
+      <div class="f"><label for="c-name">Name</label><input id="c-name" name="name" required autocomplete="name"></div>
+      <div class="f"><label for="c-phone">Phone No</label><div class="tel"><b>+1</b><input id="c-phone" name="phone" type="tel" required autocomplete="tel-national"></div></div>
+      <div class="f"><label for="c-type">Type Of Inquiry</label>
+        <select id="c-type" name="type" required><option value="">Select one</option><option>Booking / Appearance</option><option>Brand Deal</option><option>Media / Press</option><option>General Question</option></select></div>
+      <div class="f"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="f full"><label for="c-msg">Message / Request</label><textarea id="c-msg" name="message" required></textarea></div>
+      <div class="f full"><button class="btn" type="submit">Submit</button></div>
+      <p class="note" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 LakeyshaKeysha Media LLC. All rights reserved.<br>Website by Sylvester Media Group.</div>
+    <nav aria-label="Footer">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#media-channels">Media Channels</a><a href="#brand-deals">Brand Deals</a><a href="#contact">Contact &amp; Booking</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var I={
+    yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.200 0-7.800.4A2.600 2.600 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.600 2.600 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.600 2.600 0 0 0 1.800-1.800C22 15.200 22 12 22 12s0-3.200-.4-4.800zM10 15V9l5.200 3L10 15z"/></svg>',
+    tt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3h3c.2 1.900 1.300 3.100 3.200 3.300v3c-1.200 0-2.300-.3-3.200-.9V15a5.500 5.500 0 1 1-5.500-5.500v3.100A2.400 2.400 0 1 0 13 15V3z"/></svg>',
+    fb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 21v-7.500H16l.5-3h-3V8.700c0-.9.3-1.400 1.500-1.400h1.600V4.600c-.5-.1-1.400-.2-2.400-.2-2.400 0-3.900 1.400-3.900 4v2.100H8v3h2.300V21h3.200z"/></svg>',
+    ig:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8zm4 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm4.700-3.200a1.100 1.100 0 1 1 0 2.200 1.100 1.100 0 0 1 0-2.200z"/></svg>',
+    pt:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="3.500" height="18"/><circle cx="14.500" cy="9.500" r="6.500"/></svg>',
+    ap:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="2.600"/><path d="M10.700 14h2.600l-.6 7h-1.400z"/><path class="ap" d="M8.200 15.200a6 6 0 1 1 7.600 0M6.200 18.300a9.500 9.500 0 1 1 11.600 0"/></svg>',
+    sp:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path class="sp" d="M6.800 9.300c3.600-1 7.300-.6 10.400 1.100M7.300 12.500c2.900-.8 5.800-.4 8.300 1M7.900 15.600c2.200-.6 4.400-.3 6.200.8"/></svg>'
+  };
+  var C=[
+    {g:'yt',i:'yt',p:'YouTube',n:'LakeyshaKeysha',d:'The main show. Live twice daily.',u:'https://www.youtube.com/@LakeyshaKeysha',v:[
+      ['xwBymq8OC7Q','https://www.youtube.com/watch?v=xwBymq8OC7Q',"Nolan Wells' 'FAKE Friends' PANIC After Revealing Snapchat Messages Surface!"],
+      ['NW5dyPyFd5s','https://youtu.be/NW5dyPyFd5s',"Shocking Snapchat Leak: They Were Looking For A Shovel To Bury Nolan's Items!"],
+      ['H8wX7oF2dE0','https://youtube.com/live/H8wX7oF2dE0','Ep.130 Nolan Wells Update: This Footage Changes EVERYTHING! They Are Going To PRISON!',1],
+      ['k-43tbjP9UI','https://youtube.com/live/k-43tbjP9UI',"Ep.126 Caught In A Lie: Nolan Wells’ FAKE Friends To Face Charges Over New Evidence",1]]},
+    {g:'yt',i:'yt',p:'YouTube',n:'LaKeyshaKeyshaTV',d:'Second channel with guests and current events.',u:'https://www.youtube.com/@LaKeyshaKeyshaTV',v:[
+      ['QC--Z9Bk6w0','https://youtu.be/QC--Z9Bk6w0','Mississippi DA Angel Myers McIlrath Exposed for Lies Told in Nolan Wells Case | Expert Exposes Lies!'],
+      ['rJKTFrbWYII','https://youtu.be/rJKTFrbWYII',"What Is Eating Up Nolan Wells FAKE friend Warren Hudson'? What is he hiding?"]]},
+    {g:'yt',i:'yt',p:'YouTube',n:'PoliticswithLaKeysha',d:'Daily political commentary.',u:'https://www.youtube.com/@PoliticswithLaKeysha',v:[
+      ['KvSuDUM90ws','https://youtu.be/KvSuDUM90ws','Live primary election results coming in now!',1]]},
+    {g:'yt',i:'yt',p:'YouTube',n:'FinanceWithLakeysha',d:'Money moves and side hustles.',u:'https://www.youtube.com/@FinanceWithLakeysha-uy5pk',v:[
+      ['K4PlEqNQAkg','https://www.youtube.com/watch?v=K4PlEqNQAkg&t=1s','Earn $800 in Hours Delivering Lost Airport Luggage Using your own Vehicle - Easy Side Hustle']]},
+    {g:'social',i:'tt',p:'TikTok',n:'@lakeyshakeysha',d:'Clips and quick takes.',u:'https://www.tiktok.com/@lakeyshakeysha'},
+    {g:'social',i:'fb',p:'Facebook',n:'Lakeysha Keysha',d:'Updates and community.',u:'https://www.facebook.com/lakeysha.keysha.9/'},
+    {g:'social',i:'ig',p:'Instagram',n:'@lakeyshakeysha',d:'Behind the scenes.',u:'https://www.instagram.com/lakeyshakeysha/'},
+    {g:'social',i:'sp',p:'Spotify',n:'The Lakeyshakeysha Show',d:'The podcast.',u:'https://open.spotify.com/show/4R5rwLrRWeG4FqhBmt8iET'},
+    {g:'social',i:'ap',p:'Apple Podcasts',n:'The Lakeyshakeysha Show',d:'The podcast.',u:'https://podcasts.apple.com/us/podcast/the-lakeyshakeysha-show/id6821783531'},
+    {g:'social',i:'pt',p:'Patreon',n:'Lakeyshakeysha',d:'Exclusive member content.',u:'https://www.patreon.com/cw/Lakeyshakeysha'}
+  ];
+  document.querySelectorAll('[data-links]').forEach(function(ul){
+    ul.innerHTML=C.map(function(c){
+      return '<li><a href="'+c.u+'" target="_blank" rel="noopener">'+I[c.i]+'<span>'+(c.g==='yt'?c.n:c.p)+'</span></a></li>';
+    }).join('');
+  });
+  var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
+  var play='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.600 7.200a2.600 2.600 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.600 2.600 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.600 2.600 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.600 2.600 0 0 0 1.800-1.800C22 15.200 22 12 22 12s0-3.200-.4-4.800zM10 15V9l5.200 3L10 15z"/></svg>';
+  var ch=document.querySelector('[data-channels]');
+  if(ch) ch.innerHTML=C.filter(function(c){return c.v}).map(function(c){
+    return '<div class="chan"><h2>'+I.yt+c.n+'</h2><a class="btn" href="'+c.u+'" target="_blank" rel="noopener">Subscribe</a><p>'+c.d+'</p></div>'+
+      '<ul class="vids">'+c.v.map(function(v){
+        return '<li><a class="vid" href="'+v[1]+'" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">'+play+'</div>'+
+          '<div class="t"><small>'+(v[3]?'Live show replay':'Video')+'</small><strong>'+esc(v[2])+'</strong></div></a></li>';
+      }).join('')+'</ul>';
+  }).join('');
+  document.querySelectorAll('[data-tiles]').forEach(function(ul){
+    var g=ul.getAttribute('data-tiles');
+    ul.innerHTML=C.filter(function(c){return c.g===g}).map(function(c){
+      return '<li><a class="tile" href="'+c.u+'" target="_blank" rel="noopener">'+I[c.i]+'<div><small>'+c.p+'</small><h3>'+c.n+'</h3><em>'+c.d+'</em></div></a></li>';
+    }).join('');
+  });
+
+  var pages=[].slice.call(document.querySelectorAll('[data-page]'));
+  function show(scroll){
+    var h=(location.hash||'#home').slice(1);
+    if(!pages.some(function(p){return p.dataset.page===h})) h='home';
+    pages.forEach(function(p){p.hidden=p.dataset.page!==h});
+    document.querySelectorAll('nav a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    if(scroll) window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',function(){show(true)});
+  show(false);
+
+  document.querySelectorAll('form').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var note=f.querySelector('.note'), bad=null;
+      [].forEach.call(f.elements,function(el){ if(!bad && el.willValidate && !el.checkValidity()) bad=el; });
+      note.hidden=false;
+      if(bad){
+        var lab=f.querySelector('label[for="'+bad.id+'"]');
+        note.textContent='Please check "'+(lab?lab.textContent:'the form')+'" and try again.';
+        bad.focus();
+      }else{
+        var btn=f.querySelector('button[type="submit"]'); btn.disabled=true;
+        note.textContent='Sending…';
+        fetch(f.getAttribute('data-endpoint'),{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+          .then(function(r){ if(!r.ok) throw new Error(r.status); f.reset(); note.textContent='Thank you! Your message was received. We will get back to you soon.'; })
+          .catch(function(){ note.textContent='Your message could not be sent. Please try again in a moment.'; })
+          .then(function(){ btn.disabled=false; });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
